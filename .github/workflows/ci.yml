@@ -90,8 +90,8 @@ jobs:
           load: true
           tags: testing
           platforms: ${{ matrix.platform.name }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=image-${{ matrix.platform.id }}
+          cache-to: type=gha,mode=max,scope=image-${{ matrix.platform.id }}
 
       - name: Test built image
         run: docker run --rm testing python manage.py check
