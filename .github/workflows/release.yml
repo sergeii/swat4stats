@@ -115,8 +115,8 @@ jobs:
           build-args: |
             git_release_ver=${{ needs.plan-release-tag.outputs.tag }}
             git_release_sha=${{ github.sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=image-${{ matrix.platform.id }}
+          cache-to: type=gha,mode=max,scope=image-${{ matrix.platform.id }}
 
       - name: Export image digest
         id: digest
